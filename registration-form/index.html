@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Registration Form</title>
+</head>
+<body>
+<div class="form-container">
+    <form id="registrationForm" method="post" action="project.php">
+        
+        <h2> <p class="field-description" data-tooltip="Fill in your Personal Information">Personal Information</p></h2>
+        <p class="field-description" data-tooltip="Fill in your title (Mr./Mrs.)">Title</p>
+        <div class="form-group">
+            <label><input type="radio" name="title" value="Mr." required> Mr.</label>
+            <label><input type="radio" name="title" value="Mrs." required> Mrs.</label>
+        </div>
+        <p class="field-description" data-tooltip="Fill in your first name in greek.">First Name</p>
+        <input type="text" name="firstName" placeholder="John" required>
+        <p class="field-description" data-tooltip="Fill in your last name in greek.">Last Name</p>
+        <input type="text" name="lastName" placeholder="Doe" required>
+        <p class="field-description" data-tooltip="Choose your date of birth between 1980 and 2022">Date of Birth</p>
+        <input type="date" name="dob" min="1980-01-01" max="2022-12-31" required>
+        <p class="field-description" data-tooltip="Select your country of residence">Country</p>
+        <select name="country" required>
+            <option value="Greece" selected>Greece</option>
+            <option value="Turkey">Turkey</option>
+            <option value="Italy">Italy</option>
+            <option value="Albania">Albania</option>
+            <option value="Bulgaria">Bulgaria</option>
+            <option value="France">France</option>
+        </select>
+        <p class="field-description" data-tooltip="Select your marital status">Marital Status</p>
+        <select name="maritalStatus" required>
+            <option value="Married">Married</option>
+            <option value="Unmarried">Unmarried</option>
+        </select>
+
+        
+        <h2> <p class="field-description" data-tooltip="Fill in with your Contact Information">Contact Information</p></h2>
+        
+        <label for="email"> Email:</label> <input type="text" label for="email" id="email" name="email"><br>
+        <label for="city"> City:</label> <input type="text" name="city" maxlength="15" size="10"><br>
+        <label for="address"> Address:</label> <input type="text" name="address"><br>
+        <label for="zip"> Zip.Code:</label> <input type="text" name="zip" placeholder="E.g 11234"><br>
+        <label for="tel"> Phone.Number:</label> <input type="text" name="tel"><br>
+        <br><br>
+
+
+    <h3><p class="field-description" data-tooltip="Create your password">Password Creation</p></h3>
+    
+    <p class="field-description" data-tooltip="Create a strong password">Password</p>
+    <input type="password" name="password" id="password" required>
+    <p class="field-description" data-tooltip="Repeat your password">Confirm Password</p>
+    <input type="password" name="confirmPassword" id="confirmPassword" required>
+    <p id="passwordMatchError" class="error-message"></p>
+
+     <h4> <p class="field-description" data-tooltip="Fill out the termsCheckbox">Terms&Conditions</p></h4>
+         <div class="form-group">
+            <input type="checkbox" id="termsCheckbox" required>
+            <label for="termsCheckbox">I have read and accept the Terms & Conditions</label>
+        </div>
+
+        
+        <div class="form-buttons">
+            <button type="submit">Submit</button>
+            <button type="button" onclick="cancelForm()">Cancel</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    function cancelForm() {
+        document.getElementById('registrationForm').reset();
+        document.getElementById('passwordMatchError').textContent = '';
+    }
+
+    // Stop the submission when the two passwords are different
+    document.getElementById('registrationForm').addEventListener('submit', function (event) {
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+        const error = document.getElementById('passwordMatchError');
+        if (password !== confirmPassword) {
+            event.preventDefault();
+            error.textContent = 'The passwords do not match.';
+        } else {
+            error.textContent = '';
+        }
+    });
+</script>
+</body>
+
+</html>

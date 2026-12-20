@@ -1,0 +1,12 @@
+{
+  "name": "web-basics",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Small HTML, JavaScript and PHP exercises",
+  "scripts": {
+    "test": "node tests/web_basics.test.js"
+  },
+  "devDependencies": {
+    "jsdom": "24.1.3"
+  }
+}

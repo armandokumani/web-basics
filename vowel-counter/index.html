@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            margin: 20px;
+        }
+    
+        h2 {
+            color: #333;
+        }
+    
+        input {
+            padding: 8px;
+            font-size: 16px;
+        }
+    
+        button {
+            padding: 10px;
+            font-size: 16px;
+            background-color: #111075;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    
+        h3 {
+            color: #333;
+        }
+    
+        #result {
+            font-size: 20px;
+            margin-top: 10px;
+        }
+    </style>
+    
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vowels and Consonants Counter</title>
+</head>
+<body>
+
+    <h2>Enter a string:</h2>
+    <input type="text" id="inputString">
+    <button onclick="processString()">Process</button>
+
+    <h3>Result:</h3>
+    <p id="result"></p>
+    <p id="counts"></p>
+
+    <script>
+        function processString() {
+            var inputString = document.getElementById("inputString").value.toLowerCase(); // Convert to lowercase for case-insensitivity
+            var resultElement = document.getElementById("result");
+            var vowels = 0;
+            var consonants = 0;
+
+            resultElement.innerHTML = ""; // Clear previous results
+
+            for (var i = 0; i < inputString.length; i++) {
+                var currentChar = inputString.charAt(i);
+                var span = document.createElement("span");
+                span.textContent = currentChar + " "; // textContent, so typed text is never run as HTML
+
+                if ("aeiou".includes(currentChar)) {
+                    vowels++;
+                    span.style.color = "green";
+                } else if (currentChar >= "a" && currentChar <= "z") {
+                    consonants++;
+                    span.style.color = "red";
+                }
+                // spaces, digits and symbols keep the default colour and are not counted
+
+                resultElement.appendChild(span);
+            }
+
+            document.getElementById("counts").textContent = "Vowels: " + vowels + ", Consonants: " + consonants;
+        }
+    </script>
+
+</body>
+</html>
